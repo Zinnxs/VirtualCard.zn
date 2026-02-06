@@ -1,0 +1,272 @@
+:root {
+    /* Paleta Elegante */
+    --bg-dark: #0f1010;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    
+    /* Verde "Bélico" / Musgo Elegante / Sage */
+    --elegant-green: #005d30; 
+    --elegant-green-hover: #7D9D7A;
+    
+    --text-white: #f0f0f0;
+    --text-gray: #888888;
+    
+    --font-main: 'Montserrat', sans-serif;
+    --font-tech: 'Space Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden; /* App feel */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fundo com textura sutil (Grain) */
+.background-grain {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fundo Gradient suave */
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a251b 0%, #0f1010 70%);
+    z-index: -2;
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.main-container {
+    width: 95%;
+    max-width: 1600px;
+    height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 350px 1fr; /* Esquerda - Centro - Direita */
+    gap: 30px;
+}
+
+/* Coluna Comum */
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- COLUNAS LATERAIS (GLASS CARDS) --- */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 40px;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(85, 113, 83, 0.3); /* Brilho verde sutil na borda */
+}
+
+.col-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    color: var(--elegant-green);
+}
+
+.col-header i { font-size: 1.5rem; }
+.col-header h2 {
+    font-family: var(--font-tech);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.description {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* --- LINKS / BOTÕES --- */
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-white);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-left: 3px solid transparent;
+}
+
+.link-info { display: flex; flex-direction: column; gap: 4px; }
+
+.link-title {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.link-sub {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    font-family: var(--font-tech);
+}
+
+.card-link i {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    color: var(--elegant-green);
+}
+
+/* Hover nos Links */
+.card-link:hover {
+    background: rgba(85, 113, 83, 0.1); /* Verde muito sutil */
+    border-left: 3px solid var(--elegant-green);
+    transform: translateX(5px);
+}
+
+.card-link:hover .link-sub { color: #aaa; }
+.card-link:hover i { opacity: 1; transform: translateX(0); }
+
+/* --- COLUNA CENTRAL (PERFIL) --- */
+.center-col {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.logo-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 30px auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.logo-circle::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 1px solid var(--elegant-green);
+    opacity: 0.3;
+    animation: pulse 3s infinite;
+}
+
+.z-letter {
+    font-family: 'Space Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--elegant-green);
+}
+
+.main-title {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    color: var(--text-gray);
+    font-family: var(--font-tech);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.divider {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--elegant-green), transparent);
+    margin: 40px auto;
+    opacity: 0.5;
+}
+
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.social-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 25px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.03);
+    text-decoration: none;
+    color: var(--text-white);
+    font-size: 0.9rem;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.social-pill:hover {
+    border-color: var(--elegant-green);
+    color: var(--elegant-green);
+    background: rgba(0,0,0,0.2);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.1; }
+    100% { transform: scale(1); opacity: 0.3; }
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 40px 0;
+    }
+    
+    .center-col {
+        order: -1; /* Joga o logo pra cima no celular */
+        margin-bottom: 40px;
+    }
+
+    body {
+        height: auto;
+        overflow-y: auto; /* Permite rolagem no celular */
+    }
+    
+    .logo-circle { width: 100px; height: 100px; }
+    .z-letter { font-size: 3rem; }
+    
+    .divider { height: 2px; width: 60px; margin: 30px auto; background: linear-gradient(to right, transparent, var(--elegant-green), transparent); }
+}
